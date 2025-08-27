@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KMIT PR - Public Relations</title>
+
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap' rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background-color: #0d0d0d;
+      color: white;
+      font-family: "Poppins", sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left:0;
+      width: 100%;
+      background: rgba(0,0,0,.5);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 10px 25px;
+      transition: all .3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    header .logo img {
+      height: 50px;
+    }
+
+    header nav ul {
+      list-style: none;
+      display: flex;
+      margin-left: 40px;
+    }
+
+    header nav ul li {
+      margin: 0 15px;
+    }
+
+    header nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      transition: .3s ease-in-out;
+    }
+
+    header nav ul li a:hover {
+      color: #ff80ff;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #ff00cc, #3333ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background: linear-gradient(90deg, #ff00cc, #3333ff);
+      border-radius: 25px;
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+      transition: .3s;
+    }
+
+    .btn:hover { opacity: .85; }
+
+    .btn.small {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    section {
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .calendar-container {
+      margin: 20px auto;
+      max-width: 460px;
+      background: rgba(255, 255, 255, .06);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .5);
+      animation: floaty 6s ease-in-out infinite;
+    }
+
+    #calendar table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    #calendar th {
+      padding: 8px;
+      color: #ff80ff;
+      font-weight: 600;
+    }
+
+    #calendar td {
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #calendar td.today {
+      background: linear-gradient(135deg, #ff00cc, #3333ff);
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 0 12px #ff80ff;
+    }
+
+    #calendar td:hover {
+      background: linear-gradient(135deg, #ff00cc55, #3333ff55);
+      color: #fff;
+    }
+
+    @keyframes floaty {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .event-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 600px;
+      backdrop-filter: blur(8px);
+    }
+
+    .event-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .sponsor-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .sponsor-logos img {
+      max-height: 60px;
+      transition: transform .3s ease, filter .3s ease;
+    }
+
+    .sponsor-logos img:hover {
+      transform: scale(1.15);
+      filter: drop-shadow(0 0 10px #ff80ff);
+    }
+
+    .gallery .grid {
+      columns: 3;
+      column-gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: rgba(0,0,0,0.7);
+      padding: 40px 20px;
+    }
+
+    footer .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    footer .logo img {
+      height: 45px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin: 6px 0;
+    }
+
+    footer ul li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    footer ul li a:hover {
+      color: #ff80ff;
+    }
+
+    footer form input,
+    footer form textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    .copy {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .pr-logo-first{
+        border:solid;
+        border-color:  linear-gradient(90deg, #ff00cc, #3333ff);
+        width:150px;
+        height:150px;
+        border-radius: 30px;
+        margin-bottom: 70px;
+        margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <header id="header">
+    <div class="logo">
+      <img src="https://www.prkmit.in/_next/image?url=%2Fprlogo.png&w=1080&q=75" alt="KMIT PR Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#flagship">Flagship</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#sponsors">Sponsors</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content" data-aos="fade-up">
+      <img class="pr-logo-first" src="https://www.prkmit.in/_next/image?url=%2Fprlogo.png&w=1080&q=75" alt="KMIT PR Logo">
+      <h1>Public Relations <span>KMIT</span></h1>
+      <p>Where chaos meets creativity</p>
+      <a href="#events" class="btn">Explore Our Events</a>
+    </div>
+    <canvas id="bg-animation"></canvas>
+  </section>
+
+  <section id="events" class="calendar-section">
+    <h2 data-aos="fade-up">Event Calendar</h2>
+    <div class="calendar-container">
+      <div id="calendar"></div>
+      <div class="event-details" id="event-details">
+        <h3>Selected Date</h3>
+        <p>No events yet</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="flagship">
+    <h2 data-aos="fade-up">KMIT Flagship Events</h2>
+    <div class="timeline">
+      <div class="event-card" data-aos="fade-right">
+        <img src="https://www.prkmit.in/_next/image?url=%2Fevents%2Fpatangutsav1.jpg&w=3840&q=75" alt="Patang Utsav">
+        <h3>January – Patang Utsav</h3>
+        <p>Patang Utsav is a vibrant celebration where the sky came alive with bold streaks of color...</p>
+        <a href="#" class="btn small">See More</a>
+      </div>
+      <div class="event-card" data-aos="fade-left">
+        <img src="https://www.prkmit.in/_next/image?url=%2Fevents%2Fsaanjh2.jpg&w=3840&q=75" alt="KMIT Evening">
+        <h3>March – KMIT Evening</h3>
+        <p>KMIT Evening (Saanjh) is a night where talent meets spotlight...</p>
+        <a href="#" class="btn small">See More</a>
+      </div>
+      <div class="event-card" data-aos="fade-right">
+        <img src="https://www.prkmit.in/_next/image?url=%2Fevents%2Fnavraasdecor.jpg&w=3840&q=75" alt="Navraas">
+        <h3>October – Navraas</h3>
+        <p>Navraas is a spirited celebration of culture, devotion, and dance...</p>
+        <a href="#" class="btn small">See More</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sponsors">
+    <h2 data-aos="fade-up">Our Sponsors</h2>
+    <div class="sponsor-logos">
+      <img src="https://www.prkmit.in/sponsors/pepsi.png" alt="Pepsi">
+      <img src="https://www.prkmit.in/sponsors/monster.png" alt="Monster">
+      <img src="https://www.prkmit.in/sponsors/royalenfield.png" alt="Royal Enfield">
+      <img src="https://www.prkmit.in/sponsors/topone.png" alt="Top One">
+      <img src="https://www.prkmit.in/sponsors/vishal.png" alt="Vishal">
+      <img src="https://www.prkmit.in/sponsors/i20.png" alt="i20">
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <h2 data-aos="fade-up">Gallery</h2>
+    <div class="grid">
+      <img src="https://www.prkmit.in/_next/image?url=%2FImageGallery%2Fdance.jpg&w=1080&q=75" alt="Dance">
+      <img src="https://www.prkmit.in/_next/image?url=%2FImageGallery%2FdarkAndLight.png&w=1080&q=75" alt="Light Show">
+      <img src="https://www.prkmit.in/_next/image?url=%2FImageGallery%2Fvoilin.png&w=1080&q=75" alt="Violin">
+      <img src="https://www.prkmit.in/_next/image?url=%2FImageGallery%2Fsingerbg.png&w=1080&q=75" alt="Singer">
+      <img src="https://www.prkmit.in/_next/image?url=%2FImageGallery%2Fdrums.jpg&w=1080&q=75" alt="Drums">
+      <img src="https://www.prkmit.in/_next/image?url=%2FImageGallery%2Fsilhoutte.jpg&w=1080&q=75" alt="Silhouette">
+      <img src="https://www.prkmit.in/_next/image?url=%2FImageGallery%2Fstage.jpg&w=1080&q=75" alt="Stage">
+      <img src="https://www.prkmit.in/_next/image?url=%2FImageGallery%2Flight.jpg&w=1080&q=75" alt="Lights">
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="logo">
+        <img src="https://www.prkmit.in/_next/image?url=%2Fprlogo.png&w=1080&q=75" alt="KMIT PR Logo">
+      </div>
+      <div class="quick-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#flagship">Flagship</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#sponsors">Sponsors</a></li>
+        </ul>
+      </div>
+      <div class="contact-form">
+        <h4>Contact Us</h4>
+        <form>
+          <input type="text" placeholder="Name" required>
+          <input type="email" placeholder="Email" required>
+          <textarea placeholder="Message" required></textarea>
+          <button class="btn small" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+    <p class="copy">Designed with ❤️ by PR KMIT</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    document.querySelectorAll("nav ul li a").forEach(link => {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if(target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      const header = document.getElementById("header");
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    const calendar = document.getElementById("calendar");
+    const eventDetails = document.getElementById("event-details");
+
+    let date = new Date();
+
+    function renderCalendar() {
+      const month = date.getMonth();
+      const year = date.getFullYear();
+      const firstDay = new Date(year, month, 1).getDay();
+      const lastDate = new Date(year, month + 1, 0).getDate();
+      const today = new Date();
+
+      let daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      let html = `<h3>${date.toLocaleString('default',{month:'long'})} ${year}</h3><table><tr>`;
+
+      daysOfWeek.forEach(d => html += `<th>${d}</th>`);
+      html += "</tr><tr>";
+
+      for (let i = 0; i < firstDay; i++) html += "<td></td>";
+
+      for (let d = 1; d <= lastDate; d++) {
+        let isToday = (d === today.getDate() && month === today.getMonth() && year === today.getFullYear()) ? "today" : "";
+        html += `<td class="day ${isToday}">${d}</td>`;
+        if ((d + firstDay) % 7 === 0) html += "</tr><tr>";
+      }
+
+      html += "</tr></table>";
+      calendar.innerHTML = html;
+
+      document.querySelectorAll(".day").forEach(day => {
+        day.addEventListener("click", () => {
+          eventDetails.innerHTML = `<h3>Selected Date</h3><p>Events for ${day.textContent} ${date.toLocaleString('default',{month:'long'})}</p>`;
+        });
+      });
+    }
+
+    renderCalendar();
+
+    document.querySelectorAll(".gallery img").forEach(img => {
+      img.addEventListener("click", () => {
+        const lightbox = document.createElement("div");
+        lightbox.id = "lightbox";
+        lightbox.innerHTML = `<img src="${img.src}" alt="gallery">`;
+        document.body.appendChild(lightbox);
+        lightbox.addEventListener("click", () => lightbox.remove());
+      });
+    });
+  </script>
+</body>
+</html>
